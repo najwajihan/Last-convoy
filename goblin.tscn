@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://cfdb4m80io0o3"]
+
+[ext_resource type="Script" uid="uid://brrrl3pgu045g" path="res://Enemy.gd" id="1_dl46o"]
+[ext_resource type="SpriteFrames" uid="uid://fghj7nj0jlxf" path="res://goblin_frames.tres" id="2_u6mjv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dl46o"]
+size = Vector2(20, 25)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_dl46o")
+max_hp = 13.0
+move_speed = 90.0
+attack_damage = 1.0
+attack_range = 24.0
+caravan_reach = 26.0
+attack_cooldown = 0.5
+self_defense_range = 25.0
+ignore_taunt = true
+coin_value = 1
+hp_bar_width = 18.0
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_u6mjv")
+animation = &"walk_side"
+
+[node name="HpBack" type="ColorRect" parent="."]
+offset_left = -9.0
+offset_top = -22.0
+offset_right = 9.0
+offset_bottom = -18.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="HpFill" type="ColorRect" parent="."]
+offset_left = -9.0
+offset_top = -22.0
+offset_right = 9.0
+offset_bottom = -18.0
+color = Color(1, 0.49803922, 0.61960787, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_dl46o")

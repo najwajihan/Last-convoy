@@ -1,27 +1,41 @@
-[gd_scene load_steps=2 format=3 uid="uid://dar7o2kene6nb"]
+[gd_scene load_steps=4 format=3 uid="uid://bw354vlojbpfj"]
 
 [ext_resource type="Script" uid="uid://cj5lh2eua5k1x" path="res://Guard.gd" id="1_opr0s"]
+[ext_resource type="SpriteFrames" uid="uid://00deowu02mrq" path="res://guard_frames.tres" id="2_30cdx"]
 
-[node name="Guard" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opr0s"]
+size = Vector2(28.5, 49.75)
+
+[node name="Guard" type="CharacterBody2D"]
+collision_layer = 2
+motion_mode = 1
 script = ExtResource("1_opr0s")
+attack_damage = 12.0
+attack_cooldown = 0.5
+detect_range = 350.0
+wander_speed = 70.0
+taunt_radius = 200.0
 
-[node name="Body" type="ColorRect" parent="."]
-offset_left = -12.0
-offset_top = -12.0
-offset_right = 12.0
-offset_bottom = 12.0
-color = Color(0.07058824, 0.7254902, 1, 1)
+[node name="Body" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("2_30cdx")
+animation = &"walk_right"
+frame_progress = 0.7388172
 
 [node name="HpBack" type="ColorRect" parent="."]
-offset_left = -12.0
-offset_top = -22.0
-offset_right = 12.0
-offset_bottom = -18.0
+offset_left = -11.0
+offset_top = -33.0
+offset_right = 14.0
+offset_bottom = -29.0
 color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="HpFill" type="ColorRect" parent="."]
-offset_left = -12.0
-offset_top = -22.0
-offset_right = 12.0
-offset_bottom = -18.0
+offset_left = -11.0
+offset_top = -33.0
+offset_right = 14.0
+offset_bottom = -29.0
 color = Color(0.29803923, 0.8509804, 0.39215687, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0.125)
+shape = SubResource("RectangleShape2D_opr0s")

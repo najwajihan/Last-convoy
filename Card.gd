@@ -9,6 +9,7 @@ signal dropped(card)
 @export var cost := 1
 @export var card_color := Color(0.91, 0.56, 0.62)
 @export var ghost_color := Color(0.3, 0.5, 1.0, 0.6)
+@export var pick_stream: AudioStream   # suara saat kartu ini ditekan
 
 # Diubah oleh Main saat pemain memilih hadiah "Perkuat"
 var level := 1
@@ -33,9 +34,11 @@ var ghost: ColorRect = null
 
 @onready var cost_label: Label = $CostLabel
 @onready var name_label: Label = $NameLabel
+@onready var pick_sound: AudioStreamPlayer = $PickSound
 
 func _ready():
 	color = card_color
+	pick_sound.stream = pick_stream
 	refresh_labels()
 
 func refresh_labels():
@@ -68,6 +71,8 @@ func _input(event):
 
 func _start_drag():
 	is_dragging = true
+	if pick_sound.stream != null:
+		pick_sound.play()
 	ghost = ColorRect.new()
 	ghost.size = Vector2(24, 24)
 	ghost.color = ghost_color
